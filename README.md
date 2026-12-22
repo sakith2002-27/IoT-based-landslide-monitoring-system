@@ -4,7 +4,7 @@
 ![Radio](https://img.shields.io/badge/radio-LoRa%20433MHz-green)
 ![Protocol](https://img.shields.io/badge/protocol-MQTT%20over%20TLS-orange)
 
-<p align="center"><img src="docs/images/final_prototype.jpg" alt="Final prototype of the landslide sensor node" width="500"></p>
+<p align="center"><img src="images/prototype.jpg" alt="Final prototype of the landslide sensor node" width="500"></p>
 <p align="center"><b>Our final outcome: a scaled-down prototype of the sensor node.</b><br>It demonstrates the concept and is not a full-size field unit.</p>
 
 A low-cost, modular prototype that watches a slope for **tilt**, **soil moisture** and **underground movement**, and reports to the cloud. The field node needs no internet: it talks to a gateway over LoRa.
@@ -79,13 +79,13 @@ flowchart TB
 
 We built our own strain gauge system as a **Wheatstone bridge** using the strain gauge, resistors and a trimming potentiometer. An **HX711** amplifies the small bridge signal and reads it with 24-bit resolution, which improves the accuracy of the readings.
 
-<p align="center"><img src="docs/images/strain_gauge_circuit.jpg" alt="Strain gauge bridge circuit mounted on the pole" width="360"></p>
+<p align="center"><img src="images/strain_gauge_circuit.jpg" alt="Strain gauge bridge circuit mounted on the pole" width="360"></p>
 
 ## 🪛 Sensing Underground Movement
 
 Three strain gauges sit at different depths along a monitoring pole. As soil slides, the pole bends, and the pattern of bent gauges indicates how deep the slip is.
 
-<p align="center"><img src="docs/images/sensor_pole.jpg" alt="Sensor pole with the three gauge positions labelled" width="480"></p>
+<p align="center"><img src="images/hardware_setup.jpg" alt="Sensor pole with the three gauge positions labelled" width="480"></p>
 
 ## 🚨 Alert Levels
 
@@ -156,7 +156,7 @@ We built our SCADA dashboard in **Ignition**. It receives the readings through H
 - **Monitor:** pitch and roll, soil moisture, strain and slip depth, location, operating mode and alarm
 - **Control:** full power, low power, calibrate and locate unit
 
-![Ignition SCADA dashboard](docs/images/scada_dashboard.jpg)
+![Ignition SCADA dashboard](images/scada_dashboard.jpg)
 
 ## 🔭 Future Work
 
@@ -167,4 +167,4 @@ We built our SCADA dashboard in **Ignition**. It receives the readings through H
 
 ---
 
-📄 More detail: [packet formats](docs/communication.md) · [testing plan and limitations](docs/testing.md)
+📂 **Explore:** [Firmware](firmware/) · [Components](hardware/components.md) · [Pins](hardware/pin_configuration.md) · [Architecture](docs/system_architecture.md) · [Protocol](docs/communication_protocol.md) · [Operation](docs/firmware_operation.md) · [Power](docs/power_management.md) · [Testing](docs/calibration_and_testing.md) · [Limitations](docs/limitations_and_future_work.md) · [Dashboard](dashboard/) · [Data](data/)

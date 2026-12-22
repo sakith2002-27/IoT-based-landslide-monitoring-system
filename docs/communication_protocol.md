@@ -12,3 +12,7 @@ The nodes exchange plain text over LoRa at 433 MHz. The gateway converts each pa
 | Mode | `STATUS:<status>` | `status` |
 | Alarm | `ALARM:<level>` | `alarm` |
 | Command (to slave) | `CMD:<command>` | `command` |
+
+Commands: `CALIBRATE`, `LOW_POWER`, `FULL_POWER`, `LORA_DUTY_CYCLE`, `LOCATE_UNIT`.
+
+The gateway holds a command until it hears from the sensor node, then repeats it 10 times.

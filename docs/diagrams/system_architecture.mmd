@@ -1,0 +1,28 @@
+flowchart TB
+    subgraph NODE["⛰️ REMOTE MONITORING LOCATION · Sensor Node (ESP32)"]
+        direction TB
+        T["📐 BMI160<br/>Tilt / Inclination"]
+        SM["💧 Soil Moisture<br/>Sensor"]
+        SG["📏 Strain Gauges<br/>+ HX711"]
+        G["🛰️ GNSS / GPS"]
+    end
+    NODE <== "📡 LoRa 433 MHz" ==> GW["📶 GATEWAY NODE<br/>ESP32 · LoRa + Wi-Fi"]
+    GW <== "🌐 Wi-Fi" ==> CL["☁️ CLOUD PLATFORM<br/>HiveMQ Cloud MQTT Broker"]
+    CL <==> MON
+    subgraph MON["🖥️ MONITORING SYSTEM · Ignition SCADA Dashboard"]
+        direction TB
+        D["📊 Sensor Data"]
+        AL["🚨 Alerts"]
+        LOC["📍 GPS Location"]
+    end
+
+    classDef sensor fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+    classDef gate fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#7a3600
+    classDef cloud fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d3c75
+    classDef view fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px,color:#4a126b
+    class T,SM,SG,G sensor
+    class GW gate
+    class CL cloud
+    class D,AL,LOC view
+    style NODE fill:#f6fbf6,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+    style MON fill:#fbf6fc,stroke:#6a1b9a,stroke-width:2px,color:#4a126b

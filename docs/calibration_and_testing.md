@@ -1,4 +1,12 @@
-# Testing and Limitations
+# Calibration and Testing
+
+## Calibration
+
+| Item | How |
+|---|---|
+| Tilt | Keep the pole still and send `CALIBRATE` |
+| Strain | Automatic at power-up, with the pole unloaded |
+| Soil moisture | Set `dryValue` and `wetValue` from readings in dry and wet soil |
 
 ## Testing plan
 
@@ -14,10 +22,3 @@ These are the steps to follow. No results are recorded here yet.
 
 Also test failures: lost radio link, Wi-Fi drop, no GNSS fix, sensor fault and power cut.
 
-## Current limitations
-
-- Detection uses fixed thresholds, not a trained model.
-- Moisture, strain and tilt thresholds need experimental validation.
-- LoRa range depends on terrain, obstacles and antenna placement.
-- Battery life has not been measured.
-- The broker certificate is not verified.
