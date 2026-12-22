@@ -23,63 +23,35 @@ Landslides threaten lives, homes, roads and farmland in hilly regions. Soil ofte
 
 ## 📐 System Overview
 
-```
-              ┌───────────────────────────┐
-              │      SENSOR NODE          │
-              │       ESP32               │
-              │                           │
-              │  ┌─────────────────────┐  │
-              │  │ BMI160              │  │
-              │  │ Tilt / Inclination  │  │
-              │  └─────────────────────┘  │
-              │                           │
-              │  ┌─────────────────────┐  │
-              │  │ Soil Moisture Sensor│  │
-              │  └─────────────────────┘  │
-              │                           │
-              │  ┌─────────────────────┐  │
-              │  │ Strain Gauges       │  │
-              │  │ + HX711             │  │
-              │  └─────────────────────┘  │
-              │                           │
-              │  ┌─────────────────────┐  │
-              │  │ GNSS / GPS          │  │
-              │  └─────────────────────┘  │
-              │                           │
-              │       LoRa Module         │
-              └─────────────┬─────────────┘
-                            │
-                       LoRa 433 MHz
-                            │
-                            ▼
-              ┌───────────────────────────┐
-              │      GATEWAY NODE         │
-              │       ESP32               │
-              │                           │
-              │       LoRa Module         │
-              │                           │
-              │       Wi-Fi Module        │
-              └─────────────┬─────────────┘
-                            │
-                         Wi-Fi
-                            │
-                            ▼
-              ┌───────────────────────────┐
-              │       CLOUD PLATFORM      │
-              │                           │
-              │       MQTT Broker         │
-              │       HiveMQ Cloud        │
-              └─────────────┬─────────────┘
-                            │
-                            ▼
-              ┌───────────────────────────┐
-              │     MONITORING SYSTEM     │
-              │                           │
-              │  Dashboard / Web Interface│
-              │  Sensor Data              │
-              │  Alerts                    │
-              │  GPS Location              │
-              └───────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph NODE["⛰️ REMOTE MONITORING LOCATION · Sensor Node (ESP32)"]
+        direction TB
+        T["📐 BMI160<br/>Tilt / Inclination"]
+        SM["💧 Soil Moisture<br/>Sensor"]
+        SG["📏 Strain Gauges<br/>+ HX711"]
+        G["🛰️ GNSS / GPS"]
+    end
+    NODE <== "📡 LoRa 433 MHz" ==> GW["📶 GATEWAY NODE<br/>ESP32 · LoRa + Wi-Fi"]
+    GW <== "🌐 Wi-Fi" ==> CL["☁️ CLOUD PLATFORM<br/>HiveMQ Cloud MQTT Broker"]
+    CL <==> MON
+    subgraph MON["🖥️ MONITORING SYSTEM · Ignition SCADA Dashboard"]
+        direction TB
+        D["📊 Sensor Data"]
+        AL["🚨 Alerts"]
+        LOC["📍 GPS Location"]
+    end
+
+    classDef sensor fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+    classDef gate fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#7a3600
+    classDef cloud fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d3c75
+    classDef view fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px,color:#4a126b
+    class T,SM,SG,G sensor
+    class GW gate
+    class CL cloud
+    class D,AL,LOC view
+    style NODE fill:#f6fbf6,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+    style MON fill:#fbf6fc,stroke:#6a1b9a,stroke-width:2px,color:#4a126b
 ```
 
 ## 🔌 Wiring
@@ -145,43 +117,33 @@ Before calibration the alarm reads `UNCALIBRATED`.
 
 ## 🔄 Operating Modes
 
-```
-              ┌───────────────────┐
-              │    STARTUP        │
-              └─────────┬─────────┘
-                        │
-                        ▼
-              ┌───────────────────┐
-              │ INITIALIZATION    │
-              │ Sensors + LoRa    │
-              └─────────┬─────────┘
-                        │
-                        ▼
-              ┌───────────────────┐
-              │   LOW-POWER MODE  │
-              └─────────┬─────────┘
-                        │
-            ┌───────────┼────────────┐
-            │           │            │
-            ▼           ▼            ▼
-       Tilt change   Gateway      Calibration /
-       detected      command      GPS command
-            │           │            │
-            ▼           ▼            ▼
-       FULL-POWER   FULL-POWER   SPECIAL MODE
-            │
-            ▼
-       Collect detailed
-       sensor readings
-            │
-            ▼
-       Transmit through LoRa
-            │
-            ▼
-       Evaluate conditions
-            │
-            ▼
-       Continue monitoring
+```mermaid
+flowchart TB
+    A(["⚡ STARTUP"]) --> B["🔧 INITIALIZATION<br/>Sensors + LoRa"]
+    B --> C["🌙 LOW-POWER MODE"]
+    C --> D{{"📐 Tilt change<br/>detected"}}
+    C --> E{{"📨 Gateway<br/>command"}}
+    C --> F{{"🛠️ Calibration /<br/>GPS command"}}
+    D --> G["🔥 FULL-POWER MODE"]
+    E --> G
+    F --> H["⭐ SPECIAL MODE"]
+    G --> I["📊 Collect detailed<br/>sensor readings"]
+    I --> J["📡 Transmit through LoRa"]
+    J --> K["🧠 Evaluate conditions"]
+    K --> L(["🔁 Continue monitoring"])
+
+    classDef start fill:#eceff1,stroke:#455a64,stroke-width:2px,color:#263238
+    classDef low fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d3c75
+    classDef event fill:#fff8e1,stroke:#f9a825,stroke-width:2px,color:#6d4c00
+    classDef full fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#8e1b1b
+    classDef special fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px,color:#4a126b
+    classDef work fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+    class A,B start
+    class C low
+    class D,E,F event
+    class G full
+    class H special
+    class I,J,K,L work
 ```
 
 ## 🖥️ Remote Monitoring and SCADA
