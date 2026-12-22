@@ -4,6 +4,9 @@
 ![Radio](https://img.shields.io/badge/radio-LoRa%20433MHz-green)
 ![Protocol](https://img.shields.io/badge/protocol-MQTT%20over%20TLS-orange)
 
+<p align="center"><img src="docs/images/final_prototype.jpg" alt="Final prototype of the landslide sensor node" width="500"></p>
+<p align="center"><b>Our final outcome: a scaled-down prototype of the sensor node.</b><br>It demonstrates the concept and is not a full-size field unit.</p>
+
 A low-cost, modular prototype that watches a slope for **tilt**, **soil moisture** and **underground movement**, and reports to the cloud. The field node needs no internet: it talks to a gateway over LoRa.
 
 > ⚠️ This is a student prototype. Its alert levels are not certified evacuation warnings.
